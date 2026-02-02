@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLAST | Premium AI Test Case Generator</title>
+    <meta name="description"
+        content="Generate professional-grade functional, security, and edge-case tests using BLAST AI methodology.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <h1>BLAST <span class="badge">AI QC v2.0</span></h1>
+            </div>
+            <div class="status-indicator" id="status-indicator">
+                <div class="dot"></div>
+                <span id="status-text">Checking Ollama...</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Left Panel: Input -->
+            <aside class="panel input-panel">
+                <div class="panel-header">
+                    <h2><i data-lucide="text-quote"></i> Requirement</h2>
+                </div>
+
+                <div class="form-group">
+                    <label>Feature Description</label>
+                    <textarea id="user-input"
+                        placeholder="As a user, I want to securely reset my password..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Test Strategy</label>
+                    <div class="chip-group">
+                        <button class="chip active" data-type="Functional">Functional</button>
+                        <button class="chip" data-type="Security">Security</button>
+                        <button class="chip" data-type="Edge Cases">Edge Cases</button>
+                        <button class="chip" data-type="Performance">Performance</button>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="primary-btn">
+                    <span class="btn-text">Execute BLAST Strategy</span>
+                    <i data-lucide="sparkles"></i>
+                </button>
+            </aside>
+
+            <!-- Right Panel: Output -->
+            <section class="panel output-panel">
+                <div class="panel-header">
+                    <h2><i data-lucide="shield-check"></i> Generated Suite</h2>
+                    <div class="actions">
+                        <button class="icon-btn" id="copy-btn" title="Copy to Clipboard">
+                            <i data-lucide="copy"></i>
+                        </button>
+                        <button class="icon-btn" id="download-btn" title="Download Report">
+                            <i data-lucide="download"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="output-area" class="output-area">
+                    <div class="placeholder-state">
+                        <i data-lucide="bot"></i>
+                        <p>Awaiting requirements to begin analysis...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <i data-lucide="check-circle" class="success-icon"></i>
+            <span id="toast-message">Message here</span>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
